@@ -1,0 +1,215 @@
+{
+  "measurements_sha256": "0540ed133bef042afbfcd6f5ab6eac753dee6972b969fd45b44b5bffbcc4aac4",
+  "studies": {
+    "grid": {
+      "utc": "20261230T042010.047465Z",
+      "format": "original bench.py",
+      "head": null,
+      "input": {
+        "n": 256,
+        "exact": "sin(pi*x)*sin(pi*y)",
+        "boundary": 0,
+        "initial": 0,
+        "domain": "unit square",
+        "algorithm": "rb-sor-v1",
+        "sweeps": 1536
+      },
+      "input_hash": "5255ec5fdffdefc32c254173794533895f7bad25105f2f63592519963787fc7d",
+      "compiler": "GNU Fortran (Homebrew GCC 15.3.0) 15.3.0",
+      "python": "3.14.7",
+      "sources_sha256": {
+        "poisson.f90": "788f28d5e53b466c243ba79c6531c9efabbd5a8da832d704529af71c74dc6371",
+        "bench.py": "1f9786b8298ede4fd0603f6c66a9d9a3b963fb0c79ef231326d870083627211b",
+        "validate.py": "602c4ab8badcdba6b22993cb0fbc0725173beed59f88ec05a66efa1fad9b854e"
+      },
+      "flags": [
+        [
+          "-std=f2008",
+          "-fopenmp",
+          "-O2"
+        ],
+        [
+          "-std=f2008",
+          "-fopenmp",
+          "-O3"
+        ]
+      ]
+    },
+    "mac-integral": {
+      "utc": "20261230T042928.581910Z",
+      "format": "tool.py schema 2",
+      "head": null,
+      "input": {
+        "source": "integral.cpp",
+        "build": [
+          "g++",
+          "-O2",
+          "-fopenmp",
+          "-std=c++17"
+        ],
+        "run": [
+          "{exe}",
+          "{n}"
+        ],
+        "n": 40000000,
+        "algorithm": "midpoint-pi-v1",
+        "validator": "scalar",
+        "expected": 3.141592653589793,
+        "atol": 1e-10,
+        "rtol": 1e-12,
+        "threads": [
+          1,
+          2,
+          4,
+          8
+        ],
+        "repeats": 5,
+        "timeout": 15,
+        "noise": 0.1,
+        "regression": 0.1
+      },
+      "input_hash": "6ca47a31bf896f59eed87d6806ef442b7686d36dc59c8c8e620df637b9c3ac69",
+      "compiler": "g++-15 (Homebrew GCC 15.3.0) 15.3.0",
+      "python": "3.14.7",
+      "sources_sha256": {
+        "experiment.py": "606ef167da39ab185702f23da66876126cb230160d774787bb11c0359b6ad028",
+        "validate.py": "602c4ab8badcdba6b22993cb0fbc0725173beed59f88ec05a66efa1fad9b854e",
+        "tool.py": "c0ce2c56c2ccd472a14d2c2e93dbabca7cbb3ad44abd03bb784fe65ec4e2635e",
+        "bench.py": "1f9786b8298ede4fd0603f6c66a9d9a3b963fb0c79ef231326d870083627211b",
+        "integral.cpp": "f239194cb8b9ff90684a73f73c4042bc9c7b78e6fdabe72d5ee00200a145fb4b"
+      }
+    },
+    "mac-poisson": {
+      "utc": "20261230T042929.754645Z",
+      "format": "tool.py schema 2",
+      "head": null,
+      "input": {
+        "source": "poisson.f90",
+        "build": [
+          "gfortran",
+          "-O2",
+          "-fopenmp",
+          "-std=f2008"
+        ],
+        "run": [
+          "{exe}",
+          "{n}",
+          "full"
+        ],
+        "n": 256,
+        "algorithm": "rb-sor-v1",
+        "validator": "poisson",
+        "atol": 1.52587890625e-05,
+        "residual": 1e-07,
+        "threads": [
+          1,
+          2,
+          4,
+          8
+        ],
+        "repeats": 5,
+        "timeout": 15,
+        "noise": 0.1,
+        "regression": 0.1
+      },
+      "input_hash": "9b128ef7f662ca4af03545921d1f1073e7a684f6c6045cc6ea063befab92daef",
+      "compiler": "GNU Fortran (Homebrew GCC 15.3.0) 15.3.0",
+      "python": "3.14.7",
+      "sources_sha256": {
+        "experiment.py": "606ef167da39ab185702f23da66876126cb230160d774787bb11c0359b6ad028",
+        "validate.py": "602c4ab8badcdba6b22993cb0fbc0725173beed59f88ec05a66efa1fad9b854e",
+        "tool.py": "c0ce2c56c2ccd472a14d2c2e93dbabca7cbb3ad44abd03bb784fe65ec4e2635e",
+        "bench.py": "1f9786b8298ede4fd0603f6c66a9d9a3b963fb0c79ef231326d870083627211b",
+        "poisson.f90": "788f28d5e53b466c243ba79c6531c9efabbd5a8da832d704529af71c74dc6371"
+      }
+    },
+    "ubuntu-integral": {
+      "utc": "20261230T042925.126917Z",
+      "format": "tool.py schema 2",
+      "head": null,
+      "input": {
+        "source": "integral.cpp",
+        "build": [
+          "g++",
+          "-O2",
+          "-fopenmp",
+          "-std=c++17"
+        ],
+        "run": [
+          "{exe}",
+          "{n}"
+        ],
+        "n": 40000000,
+        "algorithm": "midpoint-pi-v1",
+        "validator": "scalar",
+        "expected": 3.141592653589793,
+        "atol": 1e-10,
+        "rtol": 1e-12,
+        "threads": [
+          1,
+          2,
+          4,
+          8
+        ],
+        "repeats": 5,
+        "timeout": 15,
+        "noise": 0.1,
+        "regression": 0.1
+      },
+      "input_hash": "6ca47a31bf896f59eed87d6806ef442b7686d36dc59c8c8e620df637b9c3ac69",
+      "compiler": "g++ (Ubuntu 15.2.0-16ubuntu1) 15.2.0",
+      "python": "3.14.4",
+      "sources_sha256": {
+        "experiment.py": "606ef167da39ab185702f23da66876126cb230160d774787bb11c0359b6ad028",
+        "validate.py": "602c4ab8badcdba6b22993cb0fbc0725173beed59f88ec05a66efa1fad9b854e",
+        "tool.py": "c0ce2c56c2ccd472a14d2c2e93dbabca7cbb3ad44abd03bb784fe65ec4e2635e",
+        "bench.py": "1f9786b8298ede4fd0603f6c66a9d9a3b963fb0c79ef231326d870083627211b",
+        "integral.cpp": "f239194cb8b9ff90684a73f73c4042bc9c7b78e6fdabe72d5ee00200a145fb4b"
+      }
+    },
+    "ubuntu-poisson": {
+      "utc": "20261230T042927.812901Z",
+      "format": "tool.py schema 2",
+      "head": null,
+      "input": {
+        "source": "poisson.f90",
+        "build": [
+          "gfortran",
+          "-O2",
+          "-fopenmp",
+          "-std=f2008"
+        ],
+        "run": [
+          "{exe}",
+          "{n}",
+          "full"
+        ],
+        "n": 256,
+        "algorithm": "rb-sor-v1",
+        "validator": "poisson",
+        "atol": 1.52587890625e-05,
+        "residual": 1e-07,
+        "threads": [
+          1,
+          2,
+          4,
+          8
+        ],
+        "repeats": 5,
+        "timeout": 15,
+        "noise": 0.1,
+        "regression": 0.1
+      },
+      "input_hash": "9b128ef7f662ca4af03545921d1f1073e7a684f6c6045cc6ea063befab92daef",
+      "compiler": "GNU Fortran (Ubuntu 15.2.0-16ubuntu1) 15.2.0",
+      "python": "3.14.4",
+      "sources_sha256": {
+        "experiment.py": "606ef167da39ab185702f23da66876126cb230160d774787bb11c0359b6ad028",
+        "validate.py": "602c4ab8badcdba6b22993cb0fbc0725173beed59f88ec05a66efa1fad9b854e",
+        "tool.py": "c0ce2c56c2ccd472a14d2c2e93dbabca7cbb3ad44abd03bb784fe65ec4e2635e",
+        "bench.py": "1f9786b8298ede4fd0603f6c66a9d9a3b963fb0c79ef231326d870083627211b",
+        "poisson.f90": "788f28d5e53b466c243ba79c6531c9efabbd5a8da832d704529af71c74dc6371"
+      }
+    }
+  }
+}

@@ -1,0 +1,7 @@
+#!/bin/bash
+#PBS -l select=1:ncpus=8:ompthreads=8:mem=2gb
+#PBS -l walltime=00:10:00
+# Illustrative PBS Pro syntax only. Check queue and node minima first.
+set -eu
+cd "$PBS_O_WORKDIR"
+python3 tool.py study --threads 1 2 4 8

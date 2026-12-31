@@ -1,0 +1,16 @@
+{
+  "source": "integral.cpp",
+  "build": ["g++", "-O2", "-fopenmp", "-std=c++17"],
+  "run": ["{exe}", "{n}"],
+  "n": 40000000,
+  "algorithm": "midpoint-pi-v1",
+  "validator": "scalar",
+  "expected": 3.141592653589793,
+  "atol": 1e-10,
+  "rtol": 1e-12,
+  "threads": [1, 2, 4, 8],
+  "repeats": 5,
+  "timeout": 15,
+  "noise": 0.10,
+  "regression": 0.10
+}

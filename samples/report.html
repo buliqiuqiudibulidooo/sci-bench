@@ -1,0 +1,36 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OpenMP measurements · December 2026</title>
+<style>body{font:16px/1.5 system-ui;color:#163047;margin:4% auto;padding:0 3%;max-width:1080px}h1{line-height:1.15}a{color:#066380}div{overflow:auto}table{border-collapse:collapse;font-variant-numeric:tabular-nums;width:100%}th,td{padding:8px;text-align:right;border-bottom:1px solid #ccd;white-space:nowrap}th:first-child,td:first-child{text-align:left}th{color:white;background:#163047}.bad{background:#ffd9d1}.warn{background:#fff1ce}.ok{background:#e5f6f0}</style>
+<main><p>CPU / OpenMP · 30 December 2026 · Historical data</p>
+<h1>When a shorter solve fails validation</h1>
+<p>The M4 Poisson solver stopped at 128 of 1,536 sweeps. Its residual reached 440.255 against a limit of 10⁻⁷. Both early runs are excluded from scaling.</p>
+<p><a href="measurements.csv">180 individual measurements</a> · <a href="manifest.json">Inputs, versions and hashes</a></p>
+<p>Grid refers to the original M4 study. The separate Mac and Ubuntu runs used the second runner. Each ratio uses its own single-thread baseline. Times exclude warm-up. Noise indicates a range above 10% of the median.</p>
+<div><table><thead><tr><th>Study</th><th>Build</th><th>Mode</th><th>Threads</th><th>Gate</th><th>Max error</th><th>Median ms</th><th>Range ms</th><th>Scaling</th></tr></thead><tbody>
+<tr class="ok"><td>grid</td><td>O2</td><td>full</td><td>1</td><td>valid</td><td>1.255e-05</td><td>52.392</td><td>51.901–53.171</td><td>1.00×</td></tr>
+<tr class="warn"><td>grid</td><td>O2</td><td>full</td><td>2</td><td>valid · noisy</td><td>1.255e-05</td><td>45.029</td><td>39.025–47.531</td><td>1.16×</td></tr>
+<tr class="warn"><td>grid</td><td>O2</td><td>full</td><td>4</td><td>valid · noisy</td><td>1.255e-05</td><td>40.411</td><td>40.001–44.261</td><td>1.30×</td></tr>
+<tr class="ok"><td>grid</td><td>O2</td><td>full</td><td>8</td><td>valid</td><td>1.255e-05</td><td>86.120</td><td>85.802–89.841</td><td>0.61×</td></tr>
+<tr class="bad"><td>grid</td><td>O2</td><td>early</td><td>1</td><td>rejected</td><td>0.1798</td><td>4.331</td><td>4.306–4.385</td><td>—</td></tr>
+<tr class="ok"><td>grid</td><td>O3</td><td>full</td><td>1</td><td>valid</td><td>1.255e-05</td><td>80.312</td><td>79.963–82.160</td><td>1.00×</td></tr>
+<tr class="ok"><td>grid</td><td>O3</td><td>full</td><td>2</td><td>valid</td><td>1.255e-05</td><td>64.292</td><td>61.334–64.728</td><td>1.25×</td></tr>
+<tr class="ok"><td>grid</td><td>O3</td><td>full</td><td>4</td><td>valid</td><td>1.255e-05</td><td>58.496</td><td>56.575–59.221</td><td>1.37×</td></tr>
+<tr class="warn"><td>grid</td><td>O3</td><td>full</td><td>8</td><td>valid · noisy</td><td>1.255e-05</td><td>94.047</td><td>89.221–99.686</td><td>0.85×</td></tr>
+<tr class="bad"><td>grid</td><td>O3</td><td>early</td><td>1</td><td>rejected</td><td>0.1798</td><td>6.687</td><td>6.621–6.914</td><td>—</td></tr>
+<tr class="ok"><td>mac-integral</td><td>O2</td><td>full</td><td>1</td><td>valid</td><td>9.925e-13</td><td>33.098</td><td>32.432–34.120</td><td>1.00×</td></tr>
+<tr class="ok"><td>mac-integral</td><td>O2</td><td>full</td><td>2</td><td>valid</td><td>1.932e-13</td><td>16.963</td><td>16.717–17.325</td><td>1.95×</td></tr>
+<tr class="ok"><td>mac-integral</td><td>O2</td><td>full</td><td>4</td><td>valid</td><td>5.551e-14</td><td>8.769</td><td>8.706–9.071</td><td>3.77×</td></tr>
+<tr class="ok"><td>mac-integral</td><td>O2</td><td>full</td><td>8</td><td>valid</td><td>4.086e-14</td><td>6.178</td><td>6.001–6.325</td><td>5.36×</td></tr>
+<tr class="ok"><td>mac-poisson</td><td>O2</td><td>full</td><td>1</td><td>valid</td><td>1.255e-05</td><td>52.660</td><td>52.296–53.593</td><td>1.00×</td></tr>
+<tr class="ok"><td>mac-poisson</td><td>O2</td><td>full</td><td>2</td><td>valid</td><td>1.255e-05</td><td>45.728</td><td>42.804–46.352</td><td>1.15×</td></tr>
+<tr class="warn"><td>mac-poisson</td><td>O2</td><td>full</td><td>4</td><td>valid · noisy</td><td>1.255e-05</td><td>44.868</td><td>43.375–55.359</td><td>1.17×</td></tr>
+<tr class="warn"><td>mac-poisson</td><td>O2</td><td>full</td><td>8</td><td>valid · noisy</td><td>1.255e-05</td><td>101.488</td><td>95.046–107.048</td><td>0.52×</td></tr>
+<tr class="warn"><td>ubuntu-integral</td><td>O2</td><td>full</td><td>1</td><td>valid · noisy</td><td>9.93e-13</td><td>30.466</td><td>28.199–32.510</td><td>1.00×</td></tr>
+<tr class="warn"><td>ubuntu-integral</td><td>O2</td><td>full</td><td>2</td><td>valid · noisy</td><td>1.932e-13</td><td>41.309</td><td>15.206–43.553</td><td>0.74×</td></tr>
+<tr class="warn"><td>ubuntu-integral</td><td>O2</td><td>full</td><td>4</td><td>valid · noisy</td><td>5.551e-14</td><td>22.496</td><td>8.897–24.213</td><td>1.35×</td></tr>
+<tr class="warn"><td>ubuntu-integral</td><td>O2</td><td>full</td><td>8</td><td>valid · noisy</td><td>4.13e-14</td><td>13.577</td><td>11.889–16.709</td><td>2.24×</td></tr>
+<tr class="warn"><td>ubuntu-poisson</td><td>O2</td><td>full</td><td>1</td><td>valid · noisy</td><td>1.255e-05</td><td>68.215</td><td>63.785–71.695</td><td>1.00×</td></tr>
+<tr class="warn"><td>ubuntu-poisson</td><td>O2</td><td>full</td><td>2</td><td>valid · noisy</td><td>1.255e-05</td><td>115.348</td><td>48.131–325.570</td><td>0.59×</td></tr>
+<tr class="warn"><td>ubuntu-poisson</td><td>O2</td><td>full</td><td>4</td><td>valid · noisy</td><td>1.255e-05</td><td>106.170</td><td>38.356–135.713</td><td>0.64×</td></tr>
+<tr class="warn"><td>ubuntu-poisson</td><td>O2</td><td>full</td><td>8</td><td>valid · noisy</td><td>1.255e-05</td><td>125.215</td><td>39.087–232.313</td><td>0.54×</td></tr>
+</tbody></table></div></main></html>
